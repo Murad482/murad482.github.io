@@ -1,11 +1,9 @@
-```html
 <!DOCTYPE html>
-<html lang="az">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- Google Analytics -->
+  <!-- Google Analytics 4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-LWEB5RGMLF"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -13,1382 +11,822 @@
     gtag('js', new Date());
     gtag('config', 'G-LWEB5RGMLF');
   </script>
-
-  <title>Murad | Cyber Security Specialist</title>
-
-  <meta name="description"
-        content="Murad Shikhaliyev - Cyber Security Specialist, Ethical Hacker, Network Defender and System Administrator.">
-
-  <meta name="keywords"
-        content="Cyber Security, Ethical Hacking, Network Security, Fortinet, Cisco, Firewall, Linux, Windows Server, Python, SIEM">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="Murad Shikhaliyev — IT Infrastructure Manager and Cyber Security Specialist. Network security, infrastructure, Linux, Windows Server and ethical hacking.">
+  <meta name="keywords" content="Cyber Security, IT Infrastructure, Network Security, Fortinet, Firewall, Linux, Windows Server, Ethical Hacking, Nmap">
   <meta name="author" content="Murad Shikhaliyev">
+  <meta property="og:title" content="Murad Shikhaliyev | Infrastructure & Cyber Security">
+  <meta property="og:description" content="Building resilient infrastructure. Understanding security from the inside out.">
+  <meta property="og:type" content="website">
+  <title>Murad Shikhaliyev | Infrastructure & Cyber Security</title>
 
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
-    * {
-      box-sizing: border-box;
-      scroll-behavior: smooth;
+    :root {
+      --bg: #07111f;
+      --bg-soft: #0b1829;
+      --panel: rgba(13, 29, 48, .76);
+      --panel-strong: #0d1d30;
+      --line: rgba(139, 183, 214, .16);
+      --text: #edf6ff;
+      --muted: #91a8bd;
+      --cyan: #57e5e8;
+      --blue: #63a8ff;
+      --green: #75e0b0;
+      --amber: #ffc978;
+      --red: #ff7185;
+      --mono: "DM Mono", "Courier New", monospace;
+      --sans: "Manrope", system-ui, sans-serif;
+      --max: 1160px;
+      --radius: 20px;
+      --shadow: 0 22px 70px rgba(0, 0, 0, .28);
     }
 
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
     body {
       margin: 0;
-      padding: 0;
-      background: #020617;
-      color: #e5e7eb;
-      font-family: "Courier New", monospace;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 12% 8%, rgba(34, 111, 157, .17), transparent 34rem),
+        radial-gradient(ellipse at 88% 28%, rgba(30, 118, 128, .12), transparent 32rem),
+        var(--bg);
+      font-family: var(--sans);
+      line-height: 1.65;
       overflow-x: hidden;
     }
+    a { color: inherit; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    ::selection { background: rgba(87, 229, 232, .28); color: white; }
 
-    /* =========================
-       MATRIX BACKGROUND
-    ========================= */
-
-    #matrix {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -5;
-      opacity: 0.25;
+    #ambient {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: -1; opacity: .35;
     }
-
-    .overlay {
-      position: fixed;
-      inset: 0;
-      z-index: -4;
-      pointer-events: none;
-      background:
-        radial-gradient(
-          circle at 50% 20%,
-          rgba(0,255,255,0.08),
-          transparent 40%
-        ),
-        linear-gradient(
-          rgba(0,0,0,0.2),
-          rgba(0,0,0,0.75)
-        );
+    .site-noise {
+      position: fixed; inset: 0; pointer-events: none; z-index: -1;
+      opacity: .12;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
     }
-
-    /* =========================
-       SCANLINES
-    ========================= */
-
-    .scanlines {
-      position: fixed;
-      inset: 0;
-      z-index: 20;
-      pointer-events: none;
-      opacity: 0.05;
-
-      background: repeating-linear-gradient(
-        to bottom,
-        transparent 0px,
-        transparent 3px,
-        #00ffff 4px
-      );
+    .container { width: min(var(--max), calc(100% - 44px)); margin: 0 auto; }
+    .mono { font-family: var(--mono); }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--cyan); font: 500 11px var(--mono);
+      letter-spacing: .16em; text-transform: uppercase;
     }
-
-    /* =========================
-       NAVBAR
-    ========================= */
-
-    nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 50;
-
-      background: rgba(2, 6, 23, 0.82);
-      backdrop-filter: blur(15px);
-
-      border-bottom: 1px solid rgba(0,255,255,0.18);
-      box-shadow: 0 0 30px rgba(0,255,255,0.04);
+    .eyebrow::before { content: ""; width: 22px; height: 1px; background: var(--cyan); }
+    .section { padding: 100px 0 20px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
+    .section-heading h2 { margin: 10px 0 0; font-size: clamp(30px, 4vw, 46px); letter-spacing: -.055em; line-height: 1.12; }
+    .section-heading p { max-width: 440px; color: var(--muted); margin: 0; font-size: 14px; }
+    .gradient-text { background: linear-gradient(100deg, #f4fbff 12%, var(--cyan) 75%, #8db8ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .panel {
+      background: linear-gradient(145deg, rgba(17, 39, 61, .88), rgba(9, 23, 39, .82));
+      border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow); backdrop-filter: blur(18px);
     }
-
-    .nav-inner {
-      max-width: 1100px;
-      margin: auto;
-
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-
-      padding: 14px 20px;
-    }
-
-    .logo {
-      color: #00ffff;
-      font-weight: bold;
-      letter-spacing: 2px;
-      text-shadow: 0 0 10px #00ffff;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 25px;
-    }
-
-    .nav-links a {
-      color: #94a3b8;
-      text-decoration: none;
-      transition: 0.3s;
-    }
-
-    .nav-links a:hover {
-      color: #00ffff;
-      text-shadow: 0 0 10px #00ffff;
-    }
-
-    @media(max-width:700px) {
-      .nav-links {
-        gap: 10px;
-        font-size: 12px;
-      }
-
-      .logo {
-        display: none;
-      }
-
-      .nav-inner {
-        justify-content: center;
-      }
-    }
-
-    /* =========================
-       HERO
-    ========================= */
-
-    .hero {
-      min-height: 100vh;
-
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-
-      padding: 100px 20px 50px;
-      text-align: center;
-    }
-
-    .terminal-status {
-      display: inline-block;
-
-      padding: 8px 18px;
-      margin-bottom: 25px;
-
-      border: 1px solid rgba(0,255,255,0.4);
-      border-radius: 20px;
-
-      color: #00ffff;
-      background: rgba(0,255,255,0.04);
-
-      box-shadow:
-        0 0 15px rgba(0,255,255,0.08);
-
-      font-size: 13px;
-    }
-
-    .status-dot {
-      display: inline-block;
-
-      width: 8px;
-      height: 8px;
-
-      background: #22c55e;
-      border-radius: 50%;
-
-      margin-right: 8px;
-
-      box-shadow: 0 0 10px #22c55e;
-    }
-
-    .hero h1 {
-      font-size: clamp(42px, 8vw, 82px);
-      margin: 0;
-
-      color: white;
-
-      text-shadow:
-        0 0 10px #00ffff,
-        0 0 30px rgba(0,255,255,0.6);
-    }
-
-    .hero h1 span {
-      color: #00ffff;
-    }
-
-    .subtitle {
-      margin-top: 20px;
-
-      color: #67e8f9;
-      font-size: clamp(15px, 3vw, 24px);
-
-      min-height: 32px;
-    }
-
-    .cursor {
-      color: #00ffff;
-      animation: blink 0.8s infinite;
-    }
-
-    @keyframes blink {
-      50% {
-        opacity: 0;
-      }
-    }
-
-    .hero-buttons {
-      margin-top: 35px;
-
-      display: flex;
-      gap: 15px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
     .btn {
-      padding: 12px 25px;
-
-      border-radius: 8px;
-
-      text-decoration: none;
-
-      font-weight: bold;
-
-      transition: 0.3s;
-
-      border: 1px solid #00ffff;
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 46px; padding: 0 18px; border-radius: 10px;
+      text-decoration: none; border: 1px solid rgba(87, 229, 232, .38);
+      color: var(--text); font-size: 13px; font-weight: 800;
+      transition: transform .2s, background .2s, border-color .2s;
     }
+    .btn:hover { transform: translateY(-3px); border-color: var(--cyan); }
+    .btn-primary { color: #06151d; background: linear-gradient(105deg, var(--cyan), #8abfff); border: 0; }
+    .btn-ghost { background: rgba(255,255,255,.025); }
+    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; background: var(--green); box-shadow: 0 0 12px var(--green); }
 
-    .btn-primary {
-      background: linear-gradient(
-        90deg,
-        #00ffff,
-        #008cff
-      );
+    /* Navigation */
+    .nav-wrap { position: fixed; inset: 0 0 auto; z-index: 50; padding: 12px 0; transition: .25s; }
+    .nav-wrap.scrolled { background: rgba(5, 14, 25, .82); backdrop-filter: blur(18px); border-bottom: 1px solid var(--line); }
+    nav { width: min(var(--max), calc(100% - 44px)); margin: auto; display: flex; align-items: center; justify-content: space-between; min-height: 48px; }
+    .brand { text-decoration: none; display: flex; align-items: center; gap: 11px; font: 500 13px var(--mono); letter-spacing: .04em; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid rgba(87,229,232,.45); border-radius: 10px; color: var(--cyan); background: rgba(87,229,232,.07); }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 12px; font-weight: 700; transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--cyan); }
+    .nav-cta { color: var(--cyan) !important; border: 1px solid rgba(87,229,232,.3); padding: 9px 13px; border-radius: 9px; }
+    .menu-toggle { display: none; background: transparent; color: var(--text); border: 1px solid var(--line); border-radius: 9px; width: 42px; height: 40px; }
 
-      color: #020617;
-
-      box-shadow:
-        0 0 20px rgba(0,255,255,0.25);
+    /* Hero */
+    .hero { min-height: 790px; display: grid; align-items: center; padding: 135px 0 80px; position: relative; }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 54px; align-items: center; }
+    .availability {
+      display: inline-flex; align-items: center; gap: 9px; padding: 8px 12px;
+      border: 1px solid rgba(117,224,176,.2); background: rgba(117,224,176,.055);
+      color: #a9e9cb; border-radius: 999px; font: 11px var(--mono); letter-spacing: .05em;
     }
+    h1 { margin: 25px 0 18px; font-size: clamp(48px, 6.6vw, 82px); line-height: .99; letter-spacing: -.075em; }
+    .hero-copy { color: var(--muted); max-width: 590px; font-size: 16px; line-height: 1.9; }
+    .hero-copy strong { color: var(--text); font-weight: 700; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 35px; color: var(--muted); font: 11px var(--mono); }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
+    .globe-card { position: relative; min-height: 480px; display: grid; place-items: center; overflow: hidden; }
+    .globe-card::before { content: ""; position: absolute; width: 360px; height: 360px; border-radius: 50%; background: rgba(52, 191, 207, .09); filter: blur(55px); }
+    #globe { width: 100%; max-width: 510px; height: auto; position: relative; z-index: 1; cursor: grab; touch-action: pan-y; }
+    #globe:active { cursor: grabbing; }
+    .globe-label { position: absolute; z-index: 2; font: 10px var(--mono); color: var(--muted); letter-spacing: .08em; }
+    .globe-label.top { top: 28px; left: 28px; }
+    .globe-label.bottom { bottom: 25px; right: 28px; text-align: right; }
+    .globe-caption { position: absolute; bottom: 26px; left: 28px; display: flex; align-items: center; gap: 8px; color: var(--muted); font: 10px var(--mono); }
+    .hero-scroll { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); color: #607b92; font: 10px var(--mono); letter-spacing: .18em; }
 
-    .btn-secondary {
-      color: #00ffff;
-      background: rgba(0,255,255,0.03);
+    /* Terminal */
+    .terminal { overflow: hidden; }
+    .terminal-top { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.025); }
+    .traffic { display: flex; gap: 6px; }
+    .traffic i { width: 8px; height: 8px; border-radius: 50%; background: #ff7185; }
+    .traffic i:nth-child(2) { background: #ffc978; } .traffic i:nth-child(3) { background: #75e0b0; }
+    .terminal-title { color: var(--muted); font: 10px var(--mono); }
+    .terminal-body { padding: 20px; min-height: 245px; font: 12px/1.9 var(--mono); color: #b8cbd9; }
+    .terminal-output { min-height: 150px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .prompt { color: var(--green); }
+    .terminal-form { display: flex; align-items: center; gap: 9px; border-top: 1px solid rgba(139,183,214,.1); padding-top: 13px; }
+    .terminal-form input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--cyan); font: 12px var(--mono); }
+    .terminal-form button { border: 0; background: transparent; color: var(--cyan); font: 11px var(--mono); }
+
+    /* Dashboard */
+    .dashboard-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .metric { padding: 20px; min-height: 145px; }
+    .metric-label { color: var(--muted); font: 10px var(--mono); text-transform: uppercase; letter-spacing: .12em; }
+    .metric-value { font-size: clamp(25px, 3vw, 35px); font-weight: 800; letter-spacing: -.05em; margin: 12px 0 2px; }
+    .metric-note { color: #7e9ab1; font-size: 10px; }
+    .metric-icon { float: right; color: var(--cyan); font-size: 18px; }
+    .dashboard-bottom { display: grid; grid-template-columns: 1.25fr .75fr; gap: 14px; margin-top: 14px; }
+    .status-panel, .clock-panel { padding: 22px; }
+    .panel-title { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 20px; font-size: 13px; font-weight: 800; }
+    .status-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .status-item { padding: 13px; background: rgba(255,255,255,.025); border: 1px solid rgba(139,183,214,.1); border-radius: 12px; }
+    .status-item span { display: block; color: var(--muted); font: 10px var(--mono); }
+    .status-item strong { display: block; margin-top: 7px; color: var(--green); font: 11px var(--mono); }
+    .clock-time { font: clamp(27px, 4vw, 42px) var(--mono); letter-spacing: -.06em; }
+    .clock-date { color: var(--muted); font: 11px var(--mono); margin-top: 6px; }
+    .clock-note { color: #6f8ba3; font-size: 10px; margin-top: 17px; }
+
+    /* Skills and topology */
+    .capability-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .capability { padding: 22px; }
+    .capability-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; color: var(--cyan); background: rgba(87,229,232,.08); border: 1px solid rgba(87,229,232,.16); font-size: 18px; }
+    .capability h3 { margin: 18px 0 7px; font-size: 15px; }
+    .capability p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 15px; }
+    .tag { color: #a9c5d9; background: rgba(255,255,255,.035); border: 1px solid rgba(139,183,214,.13); border-radius: 6px; padding: 5px 8px; font: 9px var(--mono); }
+
+    .topology-layout { display: grid; grid-template-columns: 1.4fr .6fr; gap: 14px; }
+    .topology-stage { padding: 14px; min-height: 390px; position: relative; overflow: hidden; }
+    .topology-stage svg { width: 100%; height: 360px; display: block; }
+    .topo-line { stroke: rgba(87,229,232,.34); stroke-width: 1.5; stroke-dasharray: 5 6; }
+    .topo-node { cursor: pointer; outline: none; }
+    .topo-node circle.outer { fill: rgba(87,229,232,.07); stroke: rgba(87,229,232,.6); stroke-width: 1.4; transition: .2s; }
+    .topo-node circle.inner { fill: #57e5e8; }
+    .topo-node:hover circle.outer, .topo-node.selected circle.outer { fill: rgba(87,229,232,.2); stroke: #fff; stroke-width: 2; }
+    .topo-node text { fill: #d9edf8; font: 11px var(--mono); text-anchor: middle; }
+    .topo-node .sub { fill: #7897ad; font-size: 8px; }
+    .topology-info { padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+    .topology-info h3 { margin: 12px 0 8px; font-size: 21px; }
+    .topology-info p { color: var(--muted); font-size: 12px; }
+    .node-type { color: var(--cyan); font: 10px var(--mono); text-transform: uppercase; letter-spacing: .12em; }
+    .topology-hint { color: #6e8ba3; font: 10px var(--mono); }
+
+    /* Timeline and projects */
+    .timeline { position: relative; display: grid; gap: 0; max-width: 850px; margin: 0 auto; }
+    .timeline::before { content: ""; position: absolute; left: 110px; top: 10px; bottom: 10px; width: 1px; background: linear-gradient(var(--cyan), rgba(87,229,232,.08)); }
+    .timeline-item { display: grid; grid-template-columns: 90px 1fr; gap: 42px; padding: 0 0 34px; position: relative; }
+    .timeline-year { color: var(--cyan); font: 11px var(--mono); text-align: right; padding-top: 3px; }
+    .timeline-content { position: relative; padding: 21px 23px; }
+    .timeline-content::before { content: ""; position: absolute; left: -37px; top: 26px; width: 9px; height: 9px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 5px rgba(87,229,232,.1), 0 0 16px var(--cyan); }
+    .timeline-content h3 { margin: 0 0 5px; font-size: 16px; }
+    .timeline-content .role { color: var(--cyan); font: 10px var(--mono); }
+    .timeline-content p { color: var(--muted); font-size: 12px; margin: 12px 0 0; }
+
+    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .project-card { padding: 24px; min-height: 205px; position: relative; overflow: hidden; }
+    .project-card::after { content: ""; position: absolute; width: 150px; height: 150px; border: 1px solid rgba(87,229,232,.1); border-radius: 50%; right: -65px; bottom: -80px; box-shadow: 0 0 0 20px rgba(87,229,232,.025), 0 0 0 40px rgba(87,229,232,.018); }
+    .project-index { color: var(--cyan); font: 10px var(--mono); }
+    .project-card h3 { margin: 17px 0 8px; font-size: 17px; }
+    .project-card p { max-width: 470px; color: var(--muted); font-size: 12px; margin: 0; }
+
+    /* Contact / footer */
+    .contact-panel { padding: clamp(25px, 5vw, 52px); display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .contact-panel h2 { margin: 10px 0; font-size: clamp(30px, 4vw, 46px); letter-spacing: -.06em; }
+    .contact-panel p { color: var(--muted); max-width: 530px; font-size: 13px; }
+    .contact-links { display: flex; flex-direction: column; gap: 10px; min-width: 220px; }
+    .contact-links a { text-decoration: none; color: var(--cyan); font: 11px var(--mono); overflow-wrap: anywhere; }
+    footer { margin-top: 90px; border-top: 1px solid var(--line); padding: 25px 0 35px; color: #6f879c; font: 10px var(--mono); }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+
+
+    /* Inquiry modal */
+    .inquiry-dialog {
+      width: min(560px, calc(100% - 28px)); max-width: 560px;
+      padding: 0; color: var(--text); background: #0b1a2b;
+      border: 1px solid rgba(87,229,232,.28); border-radius: 18px;
+      box-shadow: 0 30px 100px rgba(0,0,0,.6);
     }
-
-    .btn:hover {
-      transform: translateY(-3px);
-
-      box-shadow:
-        0 0 25px rgba(0,255,255,0.4);
+    .inquiry-dialog::backdrop { background: rgba(2,8,15,.78); backdrop-filter: blur(7px); }
+    .inquiry-inner { padding: 26px; }
+    .inquiry-head { display:flex; justify-content:space-between; align-items:center; gap:15px; margin-bottom:20px; }
+    .inquiry-head h3 { margin:7px 0 0; font-size:24px; letter-spacing:-.04em; }
+    .inquiry-close { width:36px; height:36px; border-radius:9px; border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--text); font-size:20px; }
+    .inquiry-form { display:grid; gap:13px; }
+    .inquiry-form label { display:grid; gap:6px; color:#a9bfd1; font:10px var(--mono); letter-spacing:.08em; text-transform:uppercase; }
+    .inquiry-form input, .inquiry-form textarea {
+      width:100%; border:1px solid rgba(139,183,214,.2); border-radius:9px;
+      background:rgba(255,255,255,.035); color:var(--text); padding:12px;
+      outline:none; font:13px var(--sans); text-transform:none; letter-spacing:normal;
     }
+    .inquiry-form input:focus, .inquiry-form textarea:focus { border-color:var(--cyan); box-shadow:0 0 0 3px rgba(87,229,232,.08); }
+    .inquiry-form textarea { min-height:120px; resize:vertical; }
+    .inquiry-note { margin:0; color:#7f9bb1; font-size:10px; line-height:1.6; }
+    .inquiry-actions { display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap; margin-top:4px; }
+    @media (max-width: 520px) { .inquiry-inner { padding:20px; } .inquiry-head h3 { font-size:21px; } }
 
-    /* =========================
-       TERMINAL
-    ========================= */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
-    .terminal {
-      width: min(700px, 95%);
-
-      margin-top: 55px;
-
-      background: rgba(2,6,23,0.85);
-
-      border: 1px solid rgba(0,255,255,0.25);
-
-      border-radius: 10px;
-
-      overflow: hidden;
-
-      text-align: left;
-
-      box-shadow:
-        0 0 40px rgba(0,255,255,0.08);
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 20px; }
+      .hero { min-height: auto; padding-top: 145px; }
+      .hero-copy { max-width: 720px; }
+      .globe-card { min-height: 390px; }
+      #globe { max-width: 420px; }
+      .dashboard-grid { grid-template-columns: repeat(2, 1fr); }
+      .capability-grid { grid-template-columns: repeat(2, 1fr); }
     }
-
-    .terminal-header {
-      padding: 10px 15px;
-
-      background: rgba(255,255,255,0.04);
-
-      border-bottom: 1px solid rgba(0,255,255,0.15);
-
-      color: #64748b;
-
-      font-size: 13px;
+    @media (max-width: 680px) {
+      .container, nav { width: min(100% - 30px, var(--max)); }
+      .nav-links { display: none; position: absolute; top: 62px; left: 15px; right: 15px; padding: 17px; border: 1px solid var(--line); border-radius: 14px; background: rgba(7,17,31,.97); flex-direction: column; align-items: stretch; gap: 0; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 8px; }
+      .nav-cta { text-align: center; margin-top: 8px; }
+      .menu-toggle { display: block; }
+      .hero { padding-top: 125px; padding-bottom: 65px; }
+      h1 { font-size: clamp(46px, 13vw, 68px); }
+      .hero-copy { font-size: 14px; }
+      .globe-card { min-height: 330px; }
+      #globe { max-width: 340px; }
+      .section { padding-top: 75px; }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 15px; }
+      .dashboard-grid { gap: 9px; }
+      .metric { min-height: 125px; padding: 15px; }
+      .dashboard-bottom, .topology-layout { grid-template-columns: 1fr; }
+      .status-list { grid-template-columns: 1fr; }
+      .capability-grid, .project-grid { grid-template-columns: 1fr; }
+      .topology-stage { min-height: 300px; padding: 5px; }
+      .topology-stage svg { height: 300px; }
+      .timeline::before { left: 76px; }
+      .timeline-item { grid-template-columns: 58px 1fr; gap: 35px; }
+      .timeline-year { font-size: 9px; }
+      .timeline-content { padding: 17px; }
+      .timeline-content::before { left: -29px; }
+      .contact-panel { display: block; }
+      .contact-links { margin-top: 25px; }
+      .hero-meta { gap: 12px; }
+      .hero-scroll { display: none; }
     }
-
-    .terminal-body {
-      padding: 18px;
-
-      font-size: 13px;
-      line-height: 1.8;
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      #ambient { display: none; }
+      .reveal { opacity: 1; transform: none; }
     }
-
-    .green {
-      color: #22c55e;
-    }
-
-    .cyan {
-      color: #00ffff;
-    }
-
-    .pink {
-      color: #ff0055;
-    }
-
-    /* =========================
-       CONTENT
-    ========================= */
-
-    main {
-      width: min(1050px, 92%);
-      margin: auto;
-    }
-
-    section {
-      margin-bottom: 100px;
-      scroll-margin-top: 90px;
-    }
-
-    .section-title {
-      font-size: 32px;
-
-      color: #00ffff;
-
-      text-shadow:
-        0 0 10px #00ffff;
-
-      margin-bottom: 30px;
-
-      text-align: center;
-    }
-
-    /* =========================
-       CARDS
-    ========================= */
-
-    .card {
-      background: rgba(255,255,255,0.035);
-
-      border: 1px solid rgba(0,255,255,0.15);
-
-      border-radius: 15px;
-
-      padding: 30px;
-
-      backdrop-filter: blur(12px);
-
-      transition: 0.35s;
-
-      box-shadow:
-        inset 0 0 30px rgba(0,255,255,0.015);
-    }
-
-    .card:hover {
-      transform: translateY(-6px);
-
-      border-color: rgba(0,255,255,0.5);
-
-      box-shadow:
-        0 0 35px rgba(0,255,255,0.12);
-    }
-
-    .about-grid {
-      display: grid;
-
-      grid-template-columns: 1fr 1fr;
-
-      gap: 25px;
-    }
-
-    @media(max-width:750px) {
-      .about-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* =========================
-       SKILLS
-    ========================= */
-
-    .skill {
-      margin-bottom: 22px;
-    }
-
-    .skill-header {
-      display: flex;
-      justify-content: space-between;
-
-      margin-bottom: 7px;
-
-      font-size: 14px;
-    }
-
-    .skill-bar {
-      height: 7px;
-
-      background: #0f172a;
-
-      border-radius: 10px;
-
-      overflow: hidden;
-
-      border: 1px solid rgba(0,255,255,0.08);
-    }
-
-    .skill-progress {
-      height: 100%;
-
-      background: linear-gradient(
-        90deg,
-        #00ffff,
-        #008cff
-      );
-
-      box-shadow:
-        0 0 10px #00ffff;
-
-      width: 0;
-
-      transition: width 1.5s ease;
-    }
-
-    /* =========================
-       PROJECTS
-    ========================= */
-
-    .projects {
-      display: grid;
-
-      grid-template-columns:
-        repeat(auto-fit, minmax(260px, 1fr));
-
-      gap: 20px;
-    }
-
-    .project {
-      padding: 25px;
-
-      background: rgba(0,0,0,0.35);
-
-      border: 1px solid rgba(0,255,255,0.12);
-
-      border-radius: 12px;
-
-      transition: 0.3s;
-    }
-
-    .project:hover {
-      transform: translateY(-8px);
-
-      border-color: #00ffff;
-
-      box-shadow:
-        0 0 25px rgba(0,255,255,0.12);
-    }
-
-    .project-icon {
-      font-size: 35px;
-
-      margin-bottom: 15px;
-    }
-
-    .project h3 {
-      color: #00ffff;
-
-      margin-bottom: 10px;
-    }
-
-    .tag {
-      display: inline-block;
-
-      padding: 4px 8px;
-
-      margin: 5px 3px 0 0;
-
-      border: 1px solid rgba(0,255,255,0.2);
-
-      border-radius: 5px;
-
-      color: #67e8f9;
-
-      font-size: 11px;
-    }
-
-    /* =========================
-       CONTACT
-    ========================= */
-
-    .contact-box {
-      text-align: center;
-    }
-
-    .contact-link {
-      display: block;
-
-      color: #67e8f9;
-
-      text-decoration: none;
-
-      margin: 12px 0;
-
-      transition: 0.3s;
-    }
-
-    .contact-link:hover {
-      color: white;
-
-      text-shadow:
-        0 0 10px #00ffff;
-    }
-
-    /* =========================
-       REVEAL
-    ========================= */
-
-    .reveal {
-      opacity: 0;
-
-      transform: translateY(40px);
-
-      transition:
-        opacity 0.8s ease,
-        transform 0.8s ease;
-    }
-
-    .reveal.active {
-      opacity: 1;
-
-      transform: translateY(0);
-    }
-
-    /* =========================
-       GLITCH
-    ========================= */
-
-    .glitch:hover {
-      animation:
-        glitch 0.25s infinite;
-    }
-
-    @keyframes glitch {
-      0% {
-        transform: translate(0);
-      }
-
-      25% {
-        transform: translate(-2px,2px);
-      }
-
-      50% {
-        transform: translate(2px,-2px);
-      }
-
-      75% {
-        transform: translate(-2px,-1px);
-      }
-
-      100% {
-        transform: translate(0);
-      }
-    }
-
-    /* =========================
-       FOOTER
-    ========================= */
-
-    footer {
-      width: 100%;
-
-      text-align: center;
-
-      padding: 30px 20px;
-
-      border-top:
-        1px solid rgba(0,255,255,0.1);
-
-      color: #475569;
-
-      font-size: 13px;
-    }
-
-    .footer-code {
-      color: #00ffff;
-    }
-
   </style>
 </head>
-
 <body>
+  <canvas id="ambient" aria-hidden="true"></canvas>
+  <div class="site-noise" aria-hidden="true"></div>
 
-<canvas id="matrix"></canvas>
-
-<div class="overlay"></div>
-<div class="scanlines"></div>
-
-<!-- =========================
-     NAVIGATION
-========================= -->
-
-<nav>
-
-  <div class="nav-inner">
-
-    <div class="logo">
-      MURAD@SECURITY:~$
-    </div>
-
-    <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </div>
-
+  <div class="nav-wrap" id="navWrap">
+    <nav aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Murad Shikhaliyev home">
+        <span class="brand-mark">M/</span><span>MURAD<span style="color:var(--cyan)">.SEC</span></span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">Profile</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#infrastructure">Infrastructure</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a class="nav-cta" href="#contact">Let's connect ↗</a>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </nav>
   </div>
 
-</nav>
-
-
-<!-- =========================
-     HERO
-========================= -->
-
-<header class="hero">
-
-  <div class="terminal-status">
-    <span class="status-dot"></span>
-    SYSTEM ONLINE — SECURITY MODE ACTIVE
-  </div>
-
-  <h1 class="glitch">
-    Murad <span>Shikhaliyev</span>
-  </h1>
-
-  <div class="subtitle">
-    <span id="typing"></span>
-    <span class="cursor">█</span>
-  </div>
-
-  <div class="hero-buttons">
-
-    <a href="#projects" class="btn btn-primary">
-      View Projects
-    </a>
-
-    <a href="#contact" class="btn btn-secondary">
-      Contact Me
-    </a>
-
-  </div>
-
-
-  <!-- TERMINAL -->
-
-  <div class="terminal">
-
-    <div class="terminal-header">
-      ● ● ● &nbsp; murad@cybersecurity — terminal
-    </div>
-
-    <div class="terminal-body">
-
+  <header class="hero" id="home">
+    <div class="container hero-grid">
       <div>
-        <span class="green">root@murad</span>:~$
-        whoami
+        <div class="availability"><span class="dot"></span> INFRASTRUCTURE & SECURITY / ONLINE</div>
+        <div class="eyebrow" style="margin-top:27px">IT INFRASTRUCTURE • CYBER SECURITY</div>
+        <h1>Murad<br><span class="gradient-text">Shikhaliyev.</span></h1>
+        <p class="hero-copy">
+          I work at the intersection of <strong>IT infrastructure, network operations and cyber security</strong> —
+          designing reliable environments, strengthening defenses and turning complex technical challenges into practical solutions.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">Explore my work <span>↗</span></a>
+          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        </div>
+        <div class="hero-meta">
+          <span><span class="dot"></span> Infrastructure operations</span>
+          <span>⌁ Network security</span>
+          <span>⌘ Linux & Windows</span>
+        </div>
       </div>
 
-      <div class="cyan">
-        Cyber Security Specialist
+      <div class="globe-card panel" aria-label="Interactive network globe">
+        <div class="globe-label top">GLOBAL NETWORK VIEW / 01</div>
+        <canvas id="globe" width="600" height="600" aria-label="Interactive animated network globe. Drag to rotate."></canvas>
+        <div class="globe-caption"><span class="dot"></span> NETWORK VISUALIZATION</div>
+        <div class="globe-label bottom">ROTATE: DRAG<br>LATENCY: DEMO VISUAL</div>
       </div>
-
-      <div>
-        <span class="green">root@murad</span>:~$
-        status
-      </div>
-
-      <div>
-        Security Operations:
-        <span class="green">ACTIVE</span>
-      </div>
-
-      <div>
-        Network:
-        <span class="green">PROTECTED</span>
-      </div>
-
-      <div>
-        Threat Detection:
-        <span class="green">ONLINE</span>
-      </div>
-
-      <div>
-        <span class="green">root@murad</span>:~$
-        _
-      </div>
-
     </div>
+    <div class="hero-scroll">SCROLL TO EXPLORE ↓</div>
+  </header>
 
-  </div>
+  <main>
+    <section class="section" id="about">
+      <div class="container reveal">
+        <div class="section-heading">
+          <div><div class="eyebrow">01 / PROFILE</div><h2>Technology with a <span class="gradient-text">defensive mindset.</span></h2></div>
+          <p>My focus is to keep business systems available, networks structured and security controls practical.</p>
+        </div>
+        <div class="panel terminal">
+          <div class="terminal-top">
+            <div class="traffic"><i></i><i></i><i></i></div>
+            <div class="terminal-title">murad@portfolio:~ / interactive-shell</div>
+            <div class="terminal-title">LOCAL DEMO</div>
+          </div>
+          <div class="terminal-body">
+            <div class="terminal-output" id="terminalOutput" aria-live="polite"><span class="prompt">visitor@murad:~$</span> help
 
-</header>
+Welcome. This is an interactive portfolio terminal.
+Available commands: help, about, skills, projects, experience, contact, clear
+Type a command below to explore.</div>
+            <form class="terminal-form" id="terminalForm">
+              <label class="prompt" for="terminalInput">visitor@murad:~$</label>
+              <input id="terminalInput" type="text" autocomplete="off" spellcheck="false" placeholder="type a command..." aria-label="Terminal command">
+              <button type="submit">RUN ↵</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="dashboard">
+      <div class="container reveal">
+        <div class="section-heading">
+          <div><div class="eyebrow">02 / SYSTEM OVERVIEW</div><h2>Infrastructure <span class="gradient-text">dashboard.</span></h2></div>
+          <p>A live, browser-generated portfolio panel. It does not represent production monitoring or real threat intelligence.</p>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel metric"><span class="metric-icon">⌁</span><div class="metric-label">Focus areas</div><div class="metric-value">04</div><div class="metric-note">Infrastructure / Network / Security / Linux</div></article>
+          <article class="panel metric"><span class="metric-icon">⌘</span><div class="metric-label">Core platforms</div><div class="metric-value">06+</div><div class="metric-note">Enterprise and open-source tools</div></article>
+          <article class="panel metric"><span class="metric-icon">◈</span><div class="metric-label">Portfolio status</div><div class="metric-value" style="color:var(--green)">Live</div><div class="metric-note">Static site hosted on GitHub Pages</div></article>
+          <article class="panel metric"><span class="metric-icon">↗</span><div class="metric-label">Session uptime</div><div class="metric-value" id="uptime">00:00</div><div class="metric-note">Time since this page was opened</div></article>
+        </div>
+        <div class="dashboard-bottom">
+          <div class="panel status-panel">
+            <div class="panel-title"><span>Environment overview</span><span class="mono" style="color:var(--muted);font-size:10px">STATIC PORTFOLIO</span></div>
+            <div class="status-list">
+              <div class="status-item"><span>Website</span><strong><i class="dot"></i> AVAILABLE</strong></div>
+              <div class="status-item"><span>Interactive UI</span><strong><i class="dot"></i> RUNNING</strong></div>
+              <div class="status-item"><span>Threat feed</span><strong style="color:var(--amber)">NOT CONNECTED</strong></div>
+            </div>
+          </div>
+          <div class="panel clock-panel">
+            <div class="panel-title"><span>Local system time</span><span style="color:var(--cyan)">◷</span></div>
+            <div class="clock-time" id="clockTime">--:--:--</div>
+            <div class="clock-date" id="clockDate">Loading date...</div>
+            <div class="clock-note">Displayed using your browser's local time zone.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="infrastructure">
+      <div class="container reveal">
+        <div class="section-heading">
+          <div><div class="eyebrow">03 / TECHNICAL STACK</div><h2>Core <span class="gradient-text">capabilities.</span></h2></div>
+          <p>A practical mix of infrastructure administration, network engineering and security tooling.</p>
+        </div>
+        <div class="capability-grid">
+          <article class="panel capability"><div class="capability-icon">▦</div><h3>Network & Infrastructure</h3><p>LAN/WAN operations, routing, switching, segmentation and structured troubleshooting.</p><div class="tags"><span class="tag">TCP/IP</span><span class="tag">VLAN</span><span class="tag">Cisco</span><span class="tag">HP</span></div></article>
+          <article class="panel capability"><div class="capability-icon">⬡</div><h3>Firewall & Security</h3><p>Firewall policy management, access control, VPN concepts and perimeter defense.</p><div class="tags"><span class="tag">Fortinet</span><span class="tag">Kerio</span><span class="tag">VPN</span><span class="tag">ACL</span></div></article>
+          <article class="panel capability"><div class="capability-icon">⌘</div><h3>Systems Administration</h3><p>Server administration, identity services, endpoint support and business applications.</p><div class="tags"><span class="tag">Windows Server</span><span class="tag">Active Directory</span><span class="tag">Linux</span></div></article>
+          <article class="panel capability"><div class="capability-icon">⌁</div><h3>Security Assessment</h3><p>Authorized asset discovery, service enumeration, vulnerability review and reporting.</p><div class="tags"><span class="tag">Kali Linux</span><span class="tag">Nmap</span><span class="tag">Wireshark</span></div></article>
+          <article class="panel capability"><div class="capability-icon">⌬</div><h3>Automation & Scripting</h3><p>Using scripts to reduce repetitive work and make operational tasks more consistent.</p><div class="tags"><span class="tag">Python</span><span class="tag">Bash</span><span class="tag">PowerShell</span></div></article>
+          <article class="panel capability"><div class="capability-icon">◉</div><h3>Monitoring & Analysis</h3><p>Log review, connectivity diagnostics, event analysis and infrastructure visibility.</p><div class="tags"><span class="tag">Event Logs</span><span class="tag">Packet Analysis</span><span class="tag">Monitoring</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="topology">
+      <div class="container reveal">
+        <div class="section-heading">
+          <div><div class="eyebrow">04 / NETWORK DESIGN</div><h2>Interactive <span class="gradient-text">topology.</span></h2></div>
+          <p>Select a component to inspect its role in a simplified enterprise network architecture.</p>
+        </div>
+        <div class="topology-layout">
+          <div class="panel topology-stage">
+            <svg viewBox="0 0 720 360" role="img" aria-label="Simplified network topology with internet, firewall, core switch, servers and client devices">
+              <defs><linearGradient id="linkGrad" x1="0" x2="1"><stop offset="0" stop-color="#57e5e8" stop-opacity=".2"/><stop offset="1" stop-color="#63a8ff" stop-opacity=".7"/></linearGradient></defs>
+              <path class="topo-line" d="M360 52 L360 112 M360 148 L360 205 M360 240 L160 295 M360 240 L560 295 M360 240 L360 295"/>
+              <path class="topo-line" d="M160 295 L80 295 M560 295 L640 295"/>
+              <g class="topo-node selected" data-node="internet" tabindex="0" role="button" aria-label="Internet gateway">
+                <circle class="outer" cx="360" cy="38" r="23"/><circle class="inner" cx="360" cy="38" r="5"/>
+                <text x="360" y="77">INTERNET</text><text class="sub" x="360" y="90">UPSTREAM</text>
+              </g>
+              <g class="topo-node" data-node="firewall" tabindex="0" role="button" aria-label="Firewall">
+                <circle class="outer" cx="360" cy="130" r="25"/><circle class="inner" cx="360" cy="130" r="6"/>
+                <text x="360" y="171">FIREWALL</text><text class="sub" x="360" y="184">POLICY / VPN</text>
+              </g>
+              <g class="topo-node" data-node="switch" tabindex="0" role="button" aria-label="Core switch">
+                <circle class="outer" cx="360" cy="222" r="25"/><circle class="inner" cx="360" cy="222" r="6"/>
+                <text x="360" y="263">CORE SWITCH</text><text class="sub" x="360" y="276">VLAN / LAN</text>
+              </g>
+              <g class="topo-node" data-node="servers" tabindex="0" role="button" aria-label="Servers">
+                <circle class="outer" cx="160" cy="295" r="22"/><circle class="inner" cx="160" cy="295" r="5"/>
+                <text x="160" y="333">SERVERS</text>
+              </g>
+              <g class="topo-node" data-node="clients" tabindex="0" role="button" aria-label="Client devices">
+                <circle class="outer" cx="560" cy="295" r="22"/><circle class="inner" cx="560" cy="295" r="5"/>
+                <text x="560" y="333">CLIENTS</text>
+              </g>
+              <g class="topo-node" data-node="wifi" tabindex="0" role="button" aria-label="Wireless access">
+                <circle class="outer" cx="80" cy="295" r="18"/><circle class="inner" cx="80" cy="295" r="4"/>
+                <text x="80" y="333">WI-FI</text>
+              </g>
+              <g class="topo-node" data-node="voip" tabindex="0" role="button" aria-label="Voice devices">
+                <circle class="outer" cx="640" cy="295" r="18"/><circle class="inner" cx="640" cy="295" r="4"/>
+                <text x="640" y="333">VOICE</text>
+              </g>
+            </svg>
+          </div>
+          <aside class="panel topology-info" aria-live="polite">
+            <div>
+              <div class="node-type" id="nodeType">UPSTREAM / EDGE</div>
+              <h3 id="nodeTitle">Internet Gateway</h3>
+              <p id="nodeDescription">The upstream connection provides external connectivity. Edge traffic is routed through the firewall before reaching internal network segments.</p>
+            </div>
+            <div class="topology-hint">SELECT ANY NODE TO VIEW DETAILS ↗</div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="container reveal">
+        <div class="section-heading">
+          <div><div class="eyebrow">05 / PROFESSIONAL JOURNEY</div><h2>Experience & <span class="gradient-text">growth.</span></h2></div>
+          <p>A concise view of my professional direction. Add exact dates and previous roles as you wish to publish them.</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item"><div class="timeline-year">CURRENT</div><div class="panel timeline-content"><div class="role">IT OPERATIONS / INFRASTRUCTURE</div><h3>IT Infrastructure Management</h3><p>Managing and supporting business IT infrastructure, network connectivity, user services, servers and operational reliability.</p></div></article>
+          <article class="timeline-item"><div class="timeline-year">ONGOING</div><div class="panel timeline-content"><div class="role">NETWORK & SYSTEMS</div><h3>Infrastructure Administration</h3><p>Working across network devices, firewall environments, Windows and Linux systems, troubleshooting and service continuity.</p></div></article>
+          <article class="timeline-item"><div class="timeline-year">ONGOING</div><div class="panel timeline-content"><div class="role">CYBER SECURITY DEVELOPMENT</div><h3>Security Research & Practical Labs</h3><p>Developing hands-on skills in ethical hacking, reconnaissance, network analysis and defensive security practices in authorized lab environments.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container reveal">
+        <div class="section-heading">
+          <div><div class="eyebrow">06 / SELECTED WORK</div><h2>Projects & <span class="gradient-text">labs.</span></h2></div>
+          <p>Project areas that demonstrate practical infrastructure and security skills. Replace these summaries with verified case studies as they are completed.</p>
+        </div>
+        <div class="project-grid">
+          <article class="panel project-card"><div class="project-index">PROJECT / 001</div><h3>Network Security Assessment</h3><p>Documented network discovery, service identification and security review workflow using authorized test environments.</p><div class="tags"><span class="tag">Nmap</span><span class="tag">Linux</span><span class="tag">TCP/IP</span></div></article>
+          <article class="panel project-card"><div class="project-index">PROJECT / 002</div><h3>Firewall & Network Segmentation</h3><p>Infrastructure design concepts covering perimeter controls, policy structure, segmentation and controlled access.</p><div class="tags"><span class="tag">Fortinet</span><span class="tag">VLAN</span><span class="tag">Firewall</span></div></article>
+          <article class="panel project-card"><div class="project-index">PROJECT / 003</div><h3>Infrastructure Operations</h3><p>Systems administration and troubleshooting across endpoints, network services, Windows Server and Linux.</p><div class="tags"><span class="tag">Windows Server</span><span class="tag">Linux</span><span class="tag">Networking</span></div></article>
+          <article class="panel project-card"><div class="project-index">PROJECT / 004</div><h3>Security Automation Concepts</h3><p>Exploring scripts and repeatable workflows for diagnostics, inventory tasks and operational efficiency.</p><div class="tags"><span class="tag">Python</span><span class="tag">Bash</span><span class="tag">Automation</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container reveal">
+        <div class="panel contact-panel">
+          <div>
+            <div class="eyebrow">07 / CONTACT</div>
+            <h2>Let's build something <span class="gradient-text">secure.</span></h2>
+            <p>For infrastructure, networking and cyber security discussions, professional opportunities or technical collaboration, feel free to reach out.</p>
+            <button class="btn btn-primary" type="button" id="openInquiry">Start a conversation ↗</button>
+          </div>
+          <div class="contact-links">
+            <a href="mailto:murad.shikhaliyev655@gmail.com">✉ murad.shikhaliyev655@gmail.com</a>
+            <a href="https://github.com/murad482" target="_blank" rel="noopener noreferrer">⌘ github.com/murad482 ↗</a>
+            <a href="tel:+994504440473">☏ +994 50 444 04 73</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
 
-<main>
-
-
-<!-- =========================
-     ABOUT
-========================= -->
-
-<section id="about" class="reveal">
-
-  <h2 class="section-title">
-    // ABOUT ME
-  </h2>
-
-  <div class="about-grid">
-
-    <div class="card">
-
-      <h3 class="text-2xl text-cyan-400 mb-4">
-        Cyber Security Specialist
-      </h3>
-
-      <p class="text-gray-300 leading-7">
-
-        System Administrator və Network Security Specialist
-        kimi sistemlərin, şəbəkələrin və təhlükəsizlik
-        infrastrukturlarının idarə olunması.
-
-        <br><br>
-
-        Əsas istiqamətlərim Network Security, Firewall
-        Administration, Vulnerability Analysis,
-        Ethical Hacking və Penetration Testing-dir.
-
-      </p>
-
+  <dialog class="inquiry-dialog" id="inquiryDialog" aria-labelledby="inquiryTitle">
+    <div class="inquiry-inner">
+      <div class="inquiry-head">
+        <div>
+          <div class="eyebrow">CONTACT / NEW INQUIRY</div>
+          <h3 id="inquiryTitle">Let's talk.</h3>
+        </div>
+        <button class="inquiry-close" type="button" id="closeInquiry" aria-label="Close inquiry form">×</button>
+      </div>
+      <form class="inquiry-form" id="inquiryForm">
+        <label>Your name
+          <input name="name" type="text" autocomplete="name" placeholder="Enter your name" required>
+        </label>
+        <label>Your email
+          <input name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+        </label>
+        <label>Subject
+          <input name="subject" type="text" placeholder="What would you like to discuss?" required>
+        </label>
+        <label>Message
+          <textarea name="message" placeholder="Write your inquiry..." required></textarea>
+        </label>
+        <p class="inquiry-note">When you submit, your email application will open with the inquiry prepared. You can review it and send it from there.</p>
+        <div class="inquiry-actions">
+          <button class="btn btn-ghost" type="button" id="cancelInquiry">Cancel</button>
+          <button class="btn btn-primary" type="submit">Prepare inquiry ↗</button>
+        </div>
+      </form>
     </div>
+  </dialog>
 
-
-    <div class="card">
-
-      <h3 class="text-2xl text-cyan-400 mb-4">
-        Mission
-      </h3>
-
-      <p class="text-gray-300 leading-7">
-
-        Sistemlərdə təhlükəsizlik boşluqlarını müəyyən etmək,
-        mümkün hücum vektorlarını analiz etmək və
-        infrastrukturu daha təhlükəsiz vəziyyətə gətirmək.
-
-        <br><br>
-
-        <span class="cyan">
-          "Understand the attack. Build the defense."
-        </span>
-
-      </p>
-
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> MURAD SHIKHALIYEV / ALL RIGHTS RESERVED</span>
+      <span>BUILT WITH PRECISION · DEFENSE IN DEPTH</span>
     </div>
-
-  </div>
-
-</section>
-
-
-<!-- =========================
-     SKILLS
-========================= -->
-
-<section id="skills" class="reveal">
-
-  <h2 class="section-title">
-    // SECURITY SKILLS
-  </h2>
-
-  <div class="card">
-
-    <div class="skill">
-
-      <div class="skill-header">
-        <span>Network Security</span>
-        <span class="cyan">90%</span>
-      </div>
-
-      <div class="skill-bar">
-        <div class="skill-progress" data-width="90%"></div>
-      </div>
-
-    </div>
-
-
-    <div class="skill">
-
-      <div class="skill-header">
-        <span>Firewall Administration</span>
-        <span class="cyan">88%</span>
-      </div>
-
-      <div class="skill-bar">
-        <div class="skill-progress" data-width="88%"></div>
-      </div>
-
-    </div>
-
-
-    <div class="skill">
-
-      <div class="skill-header">
-        <span>Linux / Windows Server</span>
-        <span class="cyan">90%</span>
-      </div>
-
-      <div class="skill-bar">
-        <div class="skill-progress" data-width="90%"></div>
-      </div>
-
-    </div>
-
-
-    <div class="skill">
-
-      <div class="skill-header">
-        <span>Ethical Hacking</span>
-        <span class="cyan">82%</span>
-      </div>
-
-      <div class="skill-bar">
-        <div class="skill-progress" data-width="82%"></div>
-      </div>
-
-    </div>
-
-
-    <div class="skill">
-
-      <div class="skill-header">
-        <span>Python / Bash</span>
-        <span class="cyan">75%</span>
-      </div>
-
-      <div class="skill-bar">
-        <div class="skill-progress" data-width="75%"></div>
-      </div>
-
-    </div>
-
-
-    <div class="skill">
-
-      <div class="skill-header">
-        <span>SIEM / Threat Analysis</span>
-        <span class="cyan">78%</span>
-      </div>
-
-      <div class="skill-bar">
-        <div class="skill-progress" data-width="78%"></div>
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- =========================
-     PROJECTS
-========================= -->
-
-<section id="projects" class="reveal">
-
-  <h2 class="section-title">
-    // PROJECTS
-  </h2>
-
-  <div class="projects">
-
-
-    <div class="project">
-
-      <div class="project-icon">
-        🕵️‍♂️
-      </div>
-
-      <h3>
-        Vulnerability Scanner
-      </h3>
-
-      <p class="text-gray-400 text-sm leading-6">
-
-        Python əsaslı vulnerability scanning
-        və network assessment layihəsi.
-
-      </p>
-
-      <div>
-
-        <span class="tag">Python</span>
-        <span class="tag">Nmap</span>
-        <span class="tag">Security</span>
-
-      </div>
-
-    </div>
-
-
-    <div class="project">
-
-      <div class="project-icon">
-        🧱
-      </div>
-
-      <h3>
-        Firewall Automation
-      </h3>
-
-      <p class="text-gray-400 text-sm leading-6">
-
-        Firewall qaydalarının və təhlükəsizlik
-        proseslərinin avtomatlaşdırılması.
-
-      </p>
-
-      <div>
-
-        <span class="tag">FortiGate</span>
-        <span class="tag">Palo Alto</span>
-        <span class="tag">Python</span>
-
-      </div>
-
-    </div>
-
-
-    <div class="project">
-
-      <div class="project-icon">
-        🌐
-      </div>
-
-      <h3>
-        Secure Network
-      </h3>
-
-      <p class="text-gray-400 text-sm leading-6">
-
-        Təhlükəsiz network infrastrukturu,
-        segmentation və firewall architecture.
-
-      </p>
-
-      <div>
-
-        <span class="tag">Cisco</span>
-        <span class="tag">HP</span>
-        <span class="tag">Fortinet</span>
-
-      </div>
-
-    </div>
-
-
-    <div class="project">
-
-      <div class="project-icon">
-        📡
-      </div>
-
-      <h3>
-        Network Analysis
-      </h3>
-
-      <p class="text-gray-400 text-sm leading-6">
-
-        Packet analysis, network discovery
-        və təhlükəsizlik monitorinqi.
-
-      </p>
-
-      <div>
-
-        <span class="tag">Wireshark</span>
-        <span class="tag">Nmap</span>
-        <span class="tag">TCP/IP</span>
-
-      </div>
-
-    </div>
-
-
-  </div>
-
-</section>
-
-
-<!-- =========================
-     CONTACT
-========================= -->
-
-<section id="contact" class="reveal">
-
-  <h2 class="section-title">
-    // CONTACT
-  </h2>
-
-  <div class="card contact-box">
-
-    <p class="text-gray-400 mb-6">
-      Təhlükəsizlik, network və IT layihələri üçün
-      mənimlə əlaqə saxlaya bilərsiniz.
-    </p>
-
-
-    <a
-      href="mailto:murad.shikhaliyev655@gmail.com"
-      class="contact-link">
-
-      📧
-      murad.shikhaliyev655@gmail.com
-
-    </a>
-
-
-    <a
-      href="https://github.com/murad482"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="contact-link">
-
-      💻
-      github.com/murad482
-
-    </a>
-
-
-    <a
-      href="tel:+994504440473"
-      class="contact-link">
-
-      📞
-      +994 50 444 04 73
-
-    </a>
-
-  </div>
-
-</section>
-
-
-</main>
-
-
-<!-- =========================
-     FOOTER
-========================= -->
-
-<footer>
-
-  <div>
-    <span class="footer-code">
-      root@murad:~$
-    </span>
-    connection secured.
-  </div>
-
-  <div class="mt-2">
-    © 2026 Murad Shikhaliyev | Cyber Security Specialist
-  </div>
-
-</footer>
-
-
-<!-- =========================
-     JAVASCRIPT
-========================= -->
-
-<script>
-
-/* =================================
-   MATRIX EFFECT
-================================= */
-
-const canvas = document.getElementById("matrix");
-const ctx = canvas.getContext("2d");
-
-let fontSize = 16;
-let columns;
-let drops;
-
-const chars =
-  "01ABCDEFGHIJKLMNOPQRSTUVWXYZ#$%&*@";
-
-function resizeMatrix() {
-
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-
-  columns = Math.floor(canvas.width / fontSize);
-
-  drops = [];
-
-  for (let i = 0; i < columns; i++) {
-    drops[i] =
-      Math.random() * -canvas.height / fontSize;
-  }
-}
-
-resizeMatrix();
-
-function drawMatrix() {
-
-  ctx.fillStyle = "rgba(2,6,23,0.08)";
-
-  ctx.fillRect(
-    0,
-    0,
-    canvas.width,
-    canvas.height
-  );
-
-  ctx.fillStyle = "#00ffff";
-
-  ctx.font =
-    fontSize + "px monospace";
-
-  for (let i = 0; i < drops.length; i++) {
-
-    const text =
-      chars.charAt(
-        Math.floor(
-          Math.random() * chars.length
-        )
-      );
-
-    ctx.fillText(
-      text,
-      i * fontSize,
-      drops[i] * fontSize
-    );
-
-    if (
-      drops[i] * fontSize >
-      canvas.height &&
-      Math.random() > 0.975
-    ) {
-      drops[i] = 0;
-    }
-
-    drops[i] += 0.75;
-  }
-}
-
-setInterval(drawMatrix, 40);
-
-window.addEventListener(
-  "resize",
-  resizeMatrix
-);
-
-
-/* =================================
-   TYPING EFFECT
-================================= */
-
-const typingElement =
-  document.getElementById("typing");
-
-const text =
-  "Cyber Security | Ethical Hacker | Network Defender";
-
-let charIndex = 0;
-
-function typeText() {
-
-  if (charIndex < text.length) {
-
-    typingElement.textContent +=
-      text.charAt(charIndex);
-
-    charIndex++;
-
-    setTimeout(typeText, 55);
-
-  }
-
-}
-
-typeText();
-
-
-/* =================================
-   SCROLL REVEAL
-================================= */
-
-const observer =
-  new IntersectionObserver(
-    (entries) => {
-
-      entries.forEach(
-        (entry) => {
-
-          if (
-            entry.isIntersecting
-          ) {
-
-            entry.target
-              .classList
-              .add("active");
-
+  </footer>
+
+  <script>
+    (() => {
+      "use strict";
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Mobile navigation
+      const navWrap = $("#navWrap"), navLinks = $("#navLinks"), menuToggle = $("#menuToggle");
+      menuToggle.addEventListener("click", () => {
+        const open = navLinks.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(open));
+        menuToggle.textContent = open ? "✕" : "☰";
+      });
+      $$("#navLinks a").forEach(link => link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      }));
+      window.addEventListener("scroll", () => navWrap.classList.toggle("scrolled", window.scrollY > 20), { passive: true });
+
+      // Reveal on scroll
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
           }
+        });
+      }, { threshold: .12 });
+      $$(".reveal").forEach(el => revealObserver.observe(el));
 
-        }
-      );
-
-    },
-    {
-      threshold: 0.15
-    }
-  );
-
-
-document
-  .querySelectorAll(".reveal")
-  .forEach(
-    (element) => {
-
-      observer.observe(element);
-
-    }
-  );
-
-
-/* =================================
-   SKILL BAR ANIMATION
-================================= */
-
-const skillObserver =
-  new IntersectionObserver(
-    (entries) => {
-
-      entries.forEach(
-        (entry) => {
-
-          if (
-            entry.isIntersecting
-          ) {
-
-            const bars =
-              entry.target
-                .querySelectorAll(
-                  ".skill-progress"
-                );
-
-            bars.forEach(
-              (bar) => {
-
-                bar.style.width =
-                  bar.dataset.width;
-
-              }
-            );
-
-            skillObserver.unobserve(
-              entry.target
-            );
-
+      // Active navigation link
+      const sectionObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            $$("#navLinks a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
           }
+        });
+      }, { rootMargin: "-35% 0px -55% 0px" });
+      $$("main section[id]").forEach(section => sectionObserver.observe(section));
 
+      // Live local clock and page-session uptime (not server uptime)
+      const startTime = Date.now();
+      const updateClock = () => {
+        const now = new Date();
+        $("#clockTime").textContent = now.toLocaleTimeString(undefined, { hour12: false });
+        $("#clockDate").textContent = now.toLocaleDateString(undefined, { weekday: "long", year: "numeric", month: "short", day: "numeric" });
+        const seconds = Math.floor((Date.now() - startTime) / 1000);
+        const hh = String(Math.floor(seconds / 3600)).padStart(2, "0");
+        const mm = String(Math.floor((seconds % 3600) / 60)).padStart(2, "0");
+        const ss = String(seconds % 60).padStart(2, "0");
+        $("#uptime").textContent = hh === "00" ? `${mm}:${ss}` : `${hh}:${mm}:${ss}`;
+      };
+      updateClock(); setInterval(updateClock, 1000);
+      $("#year").textContent = new Date().getFullYear();
+
+      // Interactive terminal: local educational portfolio commands only
+      const terminalForm = $("#terminalForm"), terminalInput = $("#terminalInput"), terminalOutput = $("#terminalOutput");
+      const commandText = {
+        help: "Available commands:\n  help        Show this command list\n  about       About Murad\n  skills      Technical focus areas\n  projects    Selected project areas\n  experience  Professional direction\n  contact     Contact information\n  clear       Clear terminal output",
+        about: "Murad Shikhaliyev\nIT infrastructure and cyber security professional focused on reliable systems, network operations and defensive security.",
+        skills: "NETWORK: TCP/IP, switching, routing, VLAN concepts\nSECURITY: firewall administration, VPN concepts, security assessment\nSYSTEMS: Windows Server, Active Directory, Linux\nTOOLS: Fortinet, Nmap, Wireshark, Python, Bash",
+        projects: "01 / Network Security Assessment\n02 / Firewall & Network Segmentation\n03 / Infrastructure Operations\n04 / Security Automation Concepts\nSee the Projects section for details.",
+        experience: "IT Infrastructure Management\nInfrastructure Administration\nCyber Security Research & Authorized Practical Labs\nSee the Experience section for the current summary."
+      };
+      terminalForm.addEventListener("submit", event => {
+        event.preventDefault();
+        const command = terminalInput.value.trim().toLowerCase();
+        if (!command) return;
+        if (command === "clear") {
+          terminalOutput.textContent = "";
+        } else {
+          const response = command === "contact"
+            ? "EMAIL: murad.shikhaliyev655@gmail.com\nGITHUB: github.com/murad482\nPHONE: +994 50 444 04 73"
+            : (commandText[command] || "Command not found. Type 'help' to see available commands.");
+          terminalOutput.textContent += `\n\nvisitor@murad:~$ ${command}\n${response}`;
         }
-      );
-
-    },
-    {
-      threshold: 0.3
-    }
-  );
+        terminalOutput.scrollTop = terminalOutput.scrollHeight;
+        terminalInput.value = "";
+      });
 
 
-const skillSection =
-  document.getElementById("skills");
+      // Inquiry modal: prepares an email in the visitor's mail application.
+      const inquiryDialog = $("#inquiryDialog");
+      const inquiryForm = $("#inquiryForm");
+      const closeInquiry = () => inquiryDialog.close();
+      $("#openInquiry").addEventListener("click", () => inquiryDialog.showModal());
+      $("#closeInquiry").addEventListener("click", closeInquiry);
+      $("#cancelInquiry").addEventListener("click", closeInquiry);
+      inquiryDialog.addEventListener("click", event => {
+        if (event.target === inquiryDialog) closeInquiry();
+      });
+      inquiryForm.addEventListener("submit", event => {
+        event.preventDefault();
+        if (!inquiryForm.reportValidity()) return;
+        const data = new FormData(inquiryForm);
+        const subject = `[Portfolio inquiry] ${data.get("subject")}`;
+        const body = [
+          `Name: ${data.get("name")}`,
+          `Email: ${data.get("email")}`,
+          "",
+          "Message:",
+          data.get("message")
+        ].join("\\n");
+        const mailto = `mailto:murad.shikhaliyev655@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        window.location.href = mailto;
+        closeInquiry();
+      });
 
-skillObserver.observe(
-  skillSection
-);
-
-
-/* =================================
-   NAVBAR ACTIVE EFFECT
-================================= */
-
-const sections =
-  document.querySelectorAll(
-    "section"
-  );
-
-const navLinks =
-  document.querySelectorAll(
-    ".nav-links a"
-  );
-
-window.addEventListener(
-  "scroll",
-  () => {
-
-    let current = "";
-
-    sections.forEach(
-      (section) => {
-
-        const sectionTop =
-          section.offsetTop - 150;
-
-        if (
-          window.scrollY >= sectionTop
-        ) {
-
-          current =
-            section.getAttribute(
-              "id"
-            );
-
-        }
-
+      // Interactive topology nodes
+      const nodeInfo = {
+        internet: ["UPSTREAM / EDGE", "Internet Gateway", "The upstream connection provides external connectivity. Edge traffic is routed through the firewall before reaching internal network segments."],
+        firewall: ["SECURITY PERIMETER", "Firewall", "Enforces traffic policies, access rules, VPN connectivity and perimeter security between external and internal networks."],
+        switch: ["DISTRIBUTION / LAN", "Core Switch", "Aggregates wired connections and distributes traffic between network segments. VLANs can separate users, servers, voice and management."],
+        servers: ["COMPUTE / SERVICES", "Servers", "Hosts business applications, identity services, file services, databases and other internal workloads."],
+        clients: ["ENDPOINTS", "Client Devices", "User workstations and laptops access approved business services through managed network and endpoint controls."],
+        wifi: ["WIRELESS ACCESS", "Wi-Fi", "Provides wireless connectivity through managed access points, ideally with separate corporate and guest access policies."],
+        voip: ["COMMUNICATIONS", "Voice Devices", "IP phones and voice services use dedicated quality-of-service and segmentation policies where required."]
+      };
+      function selectNode(node) {
+        const data = nodeInfo[node.dataset.node];
+        if (!data) return;
+        $$(".topo-node").forEach(el => el.classList.toggle("selected", el === node));
+        $("#nodeType").textContent = data[0];
+        $("#nodeTitle").textContent = data[1];
+        $("#nodeDescription").textContent = data[2];
       }
-    );
+      $$(".topo-node").forEach(node => {
+        node.addEventListener("click", () => selectNode(node));
+        node.addEventListener("keydown", event => {
+          if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectNode(node); }
+        });
+      });
 
-    navLinks.forEach(
-      (link) => {
-
-        link.style.color = "";
-
-        if (
-          link.getAttribute("href") ===
-          "#" + current
-        ) {
-
-          link.style.color =
-            "#00ffff";
-
-        }
-
+      // Subtle ambient particles
+      const ambient = $("#ambient"), actx = ambient.getContext("2d");
+      let particles = [], raf;
+      function resizeAmbient() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        ambient.width = Math.floor(innerWidth * dpr);
+        ambient.height = Math.floor(innerHeight * dpr);
+        ambient.style.width = innerWidth + "px";
+        ambient.style.height = innerHeight + "px";
+        actx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        particles = Array.from({ length: Math.min(55, Math.floor(innerWidth / 23)) }, () => ({
+          x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+          vx: (Math.random() - .5) * .18, vy: (Math.random() - .5) * .18,
+          r: Math.random() * 1.4 + .4
+        }));
       }
-    );
+      function drawAmbient() {
+        actx.clearRect(0, 0, innerWidth, innerHeight);
+        particles.forEach((p, i) => {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > innerWidth) p.vx *= -1;
+          if (p.y < 0 || p.y > innerHeight) p.vy *= -1;
+          actx.beginPath(); actx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          actx.fillStyle = "rgba(87,229,232,.5)"; actx.fill();
+          for (let j = i + 1; j < particles.length; j++) {
+            const q = particles[j], dx = p.x - q.x, dy = p.y - q.y, d = Math.hypot(dx, dy);
+            if (d < 115) {
+              actx.beginPath(); actx.moveTo(p.x, p.y); actx.lineTo(q.x, q.y);
+              actx.strokeStyle = `rgba(87,229,232,${(1 - d / 115) * .09})`; actx.stroke();
+            }
+          }
+        });
+        if (!reduceMotion) raf = requestAnimationFrame(drawAmbient);
+      }
+      resizeAmbient();
+      if (!reduceMotion) drawAmbient();
+      window.addEventListener("resize", () => { cancelAnimationFrame(raf); resizeAmbient(); if (!reduceMotion) drawAmbient(); });
 
-  }
-);
-
-</script>
-
+      // Canvas globe: generated sphere, latitude/longitude grid and network points.
+      const globe = $("#globe"), gctx = globe.getContext("2d");
+      let rotation = 0.35, drag = false, lastX = 0, autoRotate = !reduceMotion;
+      const globePoints = [];
+      for (let i = 0; i < 100; i++) {
+        const lat = Math.asin(-1 + 2 * (i + .5) / 100);
+        const lon = Math.PI * (1 + Math.sqrt(5)) * i;
+        globePoints.push({ lat, lon });
+      }
+      function drawGlobe() {
+        const w = globe.width, h = globe.height, cx = w / 2, cy = h / 2, radius = w * .335;
+        gctx.clearRect(0, 0, w, h);
+        const glow = gctx.createRadialGradient(cx, cy, radius * .35, cx, cy, radius * 1.4);
+        glow.addColorStop(0, "rgba(42,177,199,.13)"); glow.addColorStop(1, "rgba(42,177,199,0)");
+        gctx.fillStyle = glow; gctx.fillRect(0, 0, w, h);
+        const project = (lat, lon) => {
+          const L = lon + rotation;
+          const x = Math.cos(lat) * Math.sin(L), y = Math.sin(lat), z = Math.cos(lat) * Math.cos(L);
+          return { x: cx + radius * x, y: cy - radius * y, z };
+        };
+        // Longitude lines
+        for (let lon = 0; lon < Math.PI * 2; lon += Math.PI / 8) {
+          gctx.beginPath();
+          let started = false;
+          for (let k = 0; k <= 100; k++) {
+            const p = project(-Math.PI / 2 + Math.PI * k / 100, lon);
+            if (p.z > 0) { if (!started) { gctx.moveTo(p.x, p.y); started = true; } else gctx.lineTo(p.x, p.y); }
+            else started = false;
+          }
+          gctx.strokeStyle = "rgba(87,229,232,.16)"; gctx.lineWidth = 1; gctx.stroke();
+        }
+        // Latitude lines
+        for (let lat = -1.25; lat <= 1.25; lat += .25) {
+          gctx.beginPath(); let started = false;
+          for (let k = 0; k <= 140; k++) {
+            const lon = Math.PI * 2 * k / 140, p = project(lat, lon);
+            if (p.z > 0) { if (!started) { gctx.moveTo(p.x, p.y); started = true; } else gctx.lineTo(p.x, p.y); }
+            else started = false;
+          }
+          gctx.strokeStyle = "rgba(99,168,255,.13)"; gctx.lineWidth = 1; gctx.stroke();
+        }
+        // Sphere rim
+        gctx.beginPath(); gctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        gctx.strokeStyle = "rgba(87,229,232,.35)"; gctx.lineWidth = 1.5; gctx.stroke();
+        const visible = globePoints.map(p => ({ ...project(p.lat, p.lon), original: p })).filter(p => p.z > 0);
+        // Connection arcs between nearby visible points
+        visible.forEach((p, i) => {
+          let nearest = null, min = Infinity;
+          for (let j = i + 1; j < visible.length; j++) {
+            const q = visible[j], d = Math.hypot(p.x - q.x, p.y - q.y);
+            if (d < min && d < 82) { min = d; nearest = q; }
+          }
+          if (nearest) {
+            gctx.beginPath(); gctx.moveTo(p.x, p.y); gctx.lineTo(nearest.x, nearest.y);
+            gctx.strokeStyle = "rgba(87,229,232,.18)"; gctx.lineWidth = 1; gctx.stroke();
+          }
+        });
+        visible.forEach(p => {
+          gctx.beginPath(); gctx.arc(p.x, p.y, p.z > .7 ? 2.5 : 1.5, 0, Math.PI * 2);
+          gctx.fillStyle = p.z > .7 ? "#8ffcff" : "rgba(99,168,255,.7)"; gctx.fill();
+        });
+        // Highlight network locations (illustrative, not live endpoints)
+        [[.5,.4],[-.15,1.7],[.75,2.6],[-.5,3.6],[.25,5.1]].forEach(([lat,lon]) => {
+          const p = project(lat, lon);
+          if (p.z > 0) {
+            gctx.beginPath(); gctx.arc(p.x, p.y, 5, 0, Math.PI * 2); gctx.fillStyle = "#57e5e8"; gctx.fill();
+            gctx.beginPath(); gctx.arc(p.x, p.y, 10, 0, Math.PI * 2); gctx.strokeStyle = "rgba(87,229,232,.45)"; gctx.stroke();
+          }
+        });
+        if (autoRotate && !drag) rotation += .0025;
+        if (!reduceMotion) requestAnimationFrame(drawGlobe);
+      }
+      globe.addEventListener("pointerdown", e => { drag = true; lastX = e.clientX; globe.setPointerCapture(e.pointerId); });
+      globe.addEventListener("pointermove", e => {
+        if (!drag) return;
+        rotation += (e.clientX - lastX) * .009; lastX = e.clientX;
+      });
+      const stopDrag = () => { drag = false; };
+      globe.addEventListener("pointerup", stopDrag);
+      globe.addEventListener("pointercancel", stopDrag);
+      drawGlobe();
+    })();
+  </script>
 </body>
 </html>
-```
